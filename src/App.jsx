@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import Body from "./Body";
-import Login from "./Login";
-import Dashbord from "./Dashbord";
+import Body from "./components/Body";
+import Login from "./components/Login";
+import Dashbord from "./components/Dashbord";
 import { Provider } from "react-redux";
 import appStore from "./utils/appStore";
-import { Feed } from "./feed";
+import { Feed } from "./components/feed";
 function App() {
   return (
     <>

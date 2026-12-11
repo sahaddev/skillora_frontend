@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
-import { addUser } from "./utils/userSlice";
+import { addUser } from "../utils/userSlice";
 import { useNavigate } from "react-router";
+import { BASE_URL } from "../utils/constand";
 
 const Login = () => {
   const [emailid, setEmailid] = useState("test@example.com");
@@ -13,7 +14,7 @@ const Login = () => {
   async function haddleLogin() {
     try {
       const res = await axios.post(
-        "http://localhost:7777/login",
+        BASE_URL + "/login",
         { email: emailid, password: password },
         { withCredentials: true },
       );
