@@ -8,10 +8,12 @@ import { BASE_URL } from "../utils/constand";
 const Login = () => {
   const [emailid, setEmailid] = useState("test@example.com");
   const [password, setPassword] = useState("test@12345");
+  const [error,setError]= useState('');
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   async function haddleLogin() {
+    setError("");
     try {
       const res = await axios.post(
         BASE_URL + "/login",
@@ -19,11 +21,11 @@ const Login = () => {
         { withCredentials: true },
       );
 
-      console.log(res.data);
       dispatch(addUser(res.data));
       navigate("/");
     } catch (error) {
-      console.log(error.message);
+      setError(error?.response?.data?.message || "Something went wrong");
+      console.log(error?.response?.data || error.message);
     }
   }
 
@@ -48,6 +50,8 @@ const Login = () => {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
+
+      <p style={{color: "red"}}> {error}</p>
 
       <button className="btn btn-neutral mt-4" onClick={haddleLogin}>
         Login
