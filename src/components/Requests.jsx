@@ -1,6 +1,22 @@
-import React from "react";
+import axios from "axios";
+import React, { useState, useEffect } from "react";
+import { BASE_URL } from "../utils/constand";
+import Connections from "./Connections";
 
 const Requests = () => {
+  const [requests,setRequests]= useState([]);
+  const fetchRequest = async ()=>{
+    try {
+      const res = await axios.get(BASE_URL + '/user/request/recevied',{withCredentials: true});
+      setRequests(res.data.data);
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  useEffect(()=>{
+    fetchRequest();
+  },[]);
   return (
     <div className="p-18">
       <ul className="list bg-base-300 rounded-box shadow-md">
@@ -8,7 +24,7 @@ const Requests = () => {
           Requests you have
         </li>
 
-        <li className="list-row">
+        {requests.map((requests=> (<li className="list-row">
           <div>
             <img
               className="size-10 rounded-box"
@@ -17,7 +33,7 @@ const Requests = () => {
             />
           </div>
           <div>
-            <div>Dio Lupa</div>
+            <div>{requests.fromUser.firstName}</div>
             <div className="text-xs uppercase font-semibold opacity-60">
               Remaining Reason
             </div>
@@ -29,7 +45,7 @@ const Requests = () => {
           </p>
           <button className="btn btn-primary">ignore</button>
           <button className="btn btn-secondary">interested</button>
-        </li>
+        </li>)))}
       </ul>
     </div>
   );

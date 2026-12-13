@@ -1,33 +1,61 @@
-import React from "react";
+
+import axios from "axios";
+import React, { useState, useEffect } from "react";
+import { BASE_URL } from "../utils/constand";
 
 const Connections = () => {
+  const [connections, setConnections] = useState([]);
+
+  const fetchConnections = async () => {
+    try {
+      const res = await axios.get(
+        BASE_URL + "/user/connections",
+        { withCredentials: true }
+      );
+
+      setConnections(res.data.data);
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  useEffect(() => {
+    fetchConnections();
+  }, []);
+
   return (
     <div className="p-18">
       <ul className="list bg-base-300 rounded-box shadow-md">
+
         <li className="p-4 pb-2 text-xs opacity-60 tracking-wide">
           Connections you have
         </li>
 
-        <li className="list-row">
-          <div>
-            <img
-              className="size-10 rounded-box"
-              alt="Tailwind CSS list item"
-              src="https://img.daisyui.com/images/profile/demo/1@94.webp"
-            />
-          </div>
-          <div>
-            <div>Dio Lupa</div>
-            <div className="text-xs uppercase font-semibold opacity-60">
-              Remaining Reason
+        {connections.map((connection) => (
+          <li className="list-row" key={connection._id}>
+
+            <div>
+              <img
+                className="size-10 rounded-box"
+                alt="Profile"
+                src={connection.toUser.profileImage}
+              />
             </div>
-          </div>
-          <p className="list-col-wrap text-xs">
-            "Remaining Reason" became an instant hit, praised for its haunting
-            sound and emotional depth. A viral performance brought it widespread
-            recognition, making it one of Dio Lupa’s most iconic tracks.
-          </p>
-        </li>
+
+            <div>
+              <div>
+                {connection.toUser.firstName}{" "}
+                {connection.toUser.lastName}
+              </div>
+
+              <div className="text-xs uppercase font-semibold opacity-60">
+                {connection.status}
+              </div>
+            </div>
+
+          </li>
+        ))}
+
       </ul>
     </div>
   );
