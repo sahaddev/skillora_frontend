@@ -6,8 +6,8 @@ import { useNavigate } from "react-router";
 import { BASE_URL } from "../utils/constand";
 
 const Login = () => {
-  const [emailid, setEmailid] = useState("test@example.com");
-  const [password, setPassword] = useState("test@12345");
+  const [emailid, setEmailid] = useState("sahad@example.com");
+  const [password, setPassword] = useState("Sahad@12345");
   const [error,setError]= useState('');
   const dispatch = useDispatch();
   const navigate = useNavigate();

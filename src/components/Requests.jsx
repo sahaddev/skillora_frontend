@@ -5,6 +5,19 @@ import Connections from "./Connections";
 
 const Requests = () => {
   const [requests,setRequests]= useState([]);
+
+
+  const requestReview = async (status,_id) => {
+    try {
+      const res = axios.post(BASE_URL+'/request/review/'+status+'/'+_id,{},{withCredentials:true})
+        setRequests((prevRequests) =>
+      prevRequests.filter((request) => request._id !== _id)
+    );
+    } catch (error) {
+      console.log(error.message);
+    }
+  }
+
   const fetchRequest = async ()=>{
     try {
       const res = await axios.get(BASE_URL + '/user/request/recevied',{withCredentials: true});
@@ -24,7 +37,7 @@ const Requests = () => {
           Requests you have
         </li>
 
-        {requests.map((requests=> (<li className="list-row">
+        {requests.map((requests=> (<li key={requests._id} className="list-row">
           <div>
             <img
               className="size-10 rounded-box"
@@ -43,8 +56,8 @@ const Requests = () => {
             sound and emotional depth. A viral performance brought it widespread
             recognition, making it one of Dio Lupa’s most iconic tracks.
           </p>
-          <button className="btn btn-primary">ignore</button>
-          <button className="btn btn-secondary">interested</button>
+          <button onClick={()=> requestReview('rejected',requests._id)} className="btn btn-primary">ignore</button>
+          <button onClick={()=> requestReview('accepted',requests._id)}  className="btn btn-secondary">interested</button>
         </li>)))}
       </ul>
     </div>

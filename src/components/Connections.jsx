@@ -31,6 +31,8 @@ const Connections = () => {
           Connections you have
         </li>
 
+        {connections.length===0 && (<p className="m-4">no connections</p>)}
+
         {connections.map((connection) => (
           <li className="list-row" key={connection._id}>
 
@@ -38,14 +40,14 @@ const Connections = () => {
               <img
                 className="size-10 rounded-box"
                 alt="Profile"
-                src={connection.toUser.profileImage}
+                src={connection.fromUser.profileImage}
               />
             </div>
 
             <div>
               <div>
-                {connection.toUser.firstName}{" "}
-                {connection.toUser.lastName}
+                {connection.fromUser.firstName}{" "}
+                {connection.fromUser.lastName}
               </div>
 
               <div className="text-xs uppercase font-semibold opacity-60">
