@@ -1,4 +1,3 @@
-import React from 'react'
 import NavBar from './NavBar'
 import Footer from './Footer'
 import { Outlet , useNavigate} from 'react-router'
@@ -18,7 +17,7 @@ const Body = () => {
     const res = await axios.get(BASE_URL + "/profile/view", { withCredentials: true });
      dispatch(addUser(res.data));
   } catch (error) {
-    if(error.response.status === 401){
+    if(error.response.status == 401){
       navigate('/login');
     }
     console.log(error)
@@ -32,7 +31,7 @@ const Body = () => {
     <div>
       <NavBar></NavBar>
       <Outlet></Outlet>
-      <Footer></Footer>
+      {/* <Footer></Footer> */}
     </div>
 
   )
