@@ -13,7 +13,8 @@ const FeedCard = ({ feeds }) => {
         { withCredentials: true }
       );
 
-      console.log(res.data);
+      const newlist = feedsList.filter((feed)=> feed._id !== _id);
+      setFeeds(newlist);
     } catch (error) {
       console.log(error.message);
     }
@@ -21,7 +22,7 @@ const FeedCard = ({ feeds }) => {
 
   return (
     <div>
-      {(feeds || []).map((feed) => (
+      {(feedsList || []).map((feed) => (
         <div
           key={feed._id}
           className="card card-side bg-base-300 shadow-sm m-8"
