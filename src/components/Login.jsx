@@ -6,18 +6,37 @@ import { useNavigate } from "react-router";
 import { BASE_URL } from "../utils/constand";
 
 const Login = () => {
-  const [emailid, setEmailid] = useState("sahad@example.com");
-  const [password, setPassword] = useState("Sahad@12345");
+  const [isLogin,setIsLogin] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [firstName, setfistName] = useState("");
+  const [lastName, setlastName] = useState("");
   const [error,setError]= useState('');
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  async function handdleSignUp(params) {
+    try {
+      const res = await axios.post(BASE_URL+ '/signup',{
+        firstName,
+        lastName,
+        email,
+        password
+      },{withCredentials:true});
+      setEmail('');
+      setPassword('');
+      setIsLogin(true);
+    } catch (error) {
+      setError(error?.response?.data?.message || "Something went wrong");
+    }
+  }
 
   async function haddleLogin() {
     setError("");
     try {
       const res = await axios.post(
         BASE_URL + "/login",
-        { email: emailid, password: password },
+        { email: email, password: password },
         { withCredentials: true },
       );
 
@@ -31,15 +50,31 @@ const Login = () => {
 
   return (
     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
-      <legend className="fieldset-legend">Login</legend>
+      <legend className="fieldset-legend">{isLogin && 'Login' || 'SignUp'}</legend>
+       <label className="label">FirstName</label>
+      {!isLogin && (<><input
+        type="text"
+        className="input"
+        placeholder="fistName"
+        value={firstName}
+        onChange={(e) => setfistName(e.target.value)}
+      />
+       <label className="label">LastName</label>
+      <input
+        type="text"
+        className="input"
+        placeholder="lastName"
+        value={lastName}
+        onChange={(e) => setlastName(e.target.value)}
+      /> </> )}
 
       <label className="label">Email</label>
       <input
         type="email"
         className="input"
         placeholder="Email"
-        value={emailid}
-        onChange={(e) => setEmailid(e.target.value)}
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
       />
 
       <label className="label">Password</label>
@@ -53,8 +88,8 @@ const Login = () => {
 
       <p style={{color: "red"}}> {error}</p>
 
-      <button className="btn btn-neutral mt-4" onClick={haddleLogin}>
-        Login
+      <button className="btn btn-neutral mt-4" onClick={isLogin && haddleLogin || handdleSignUp}>
+        {isLogin && 'Login'||'SignUp'}
       </button>
     </fieldset>
   );
