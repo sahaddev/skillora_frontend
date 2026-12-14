@@ -12,6 +12,7 @@ export const Feed = () => {
     try {
       if(feeds) return;
       const res = await axios.get(BASE_URL + '/feed',{withCredentials:true});
+      console.log(res.data);
       dispatch(addFeed(res.data));
     } catch (error) {
       // TODO: handle error
@@ -21,6 +22,6 @@ export const Feed = () => {
    onEffect(()=>{
     getFeeds();
    },[]);
-  return feeds && feeds.length > 0 && <FeedCard feed={feeds[0]} />;
+  return feeds && feeds.length > 0 && <FeedCard feeds={feeds} />;
   
 };
