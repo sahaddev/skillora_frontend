@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
@@ -16,8 +16,24 @@ const Login = () => {
   const [IsShowPassword, setIsShowPassword] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const emailRef = useRef(null);
+
+  // Enter only submits when the cursor is inside the form
+  useEffect(() => {
+    emailRef.current.focus();
+  }, [isLogin]);
+
+  function swichPage() {
+    setError("");
+    if (isLogin) {
+      setIsLogin(false);
+    } else {
+      setIsLogin(true);
+    }
+  }
 
   async function handdleSignUp(params) {
+    setError("");
     try {
       const res = await axios.post(
         BASE_URL + "/signup",
@@ -31,6 +47,7 @@ const Login = () => {
       );
       setEmail("");
       setPassword("");
+
       setIsLogin(true);
     } catch (error) {
       setError(error?.response?.data?.message || "Something went wrong");
@@ -39,6 +56,10 @@ const Login = () => {
 
   async function haddleLogin() {
     setError("");
+    if(email == "" || password ==""){
+    setError("Field is empty");
+    return;
+    }
     try {
       const res = await axios.post(
         BASE_URL + "/login",
@@ -54,14 +75,24 @@ const Login = () => {
     }
   }
 
+  function handleSubmit(e) {
+    e.preventDefault(); // stop the page from reloading
+    if (isLogin) {
+      haddleLogin();
+    } else {
+      handdleSignUp();
+    }
+  }
+
   return (
+    <form onSubmit={handleSubmit}>
     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
       <legend className="fieldset-legend">
         {(isLogin && "Login") || "SignUp"}
       </legend>
-      <label className="label">FirstName</label>
       {!isLogin && (
         <>
+          <label className="label">FirstName</label>
           <input
             type="text"
             className="input"
@@ -82,6 +113,7 @@ const Login = () => {
 
       <label className="label">Email</label>
       <input
+        ref={emailRef}
         type="email"
         className="input"
         placeholder="Email"
@@ -121,17 +153,20 @@ const Login = () => {
       </div>
       <p style={{ color: "red" }}> {error}</p>
 
-      <button
-        className="btn btn-neutral mt-4"
-        onClick={(isLogin && haddleLogin) || handdleSignUp}
-      >
+      <button  type="submit" className="btn btn-neutral mt-4">
         {(isLogin && "Login") || "SignUp"}
       </button>
-      <p onClick={() => setIsLogin(true)} style={{ color: "white" }}>
+      <p
+        onClick={() => {
+          swichPage();
+        }}
+        style={{ color: "white" }}
+      >
         {" "}
-        {"Login"}
+        {(!isLogin && "Login") || "SignUp"}
       </p>
     </fieldset>
+    </form>
   );
 };
 
