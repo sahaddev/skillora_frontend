@@ -8,6 +8,7 @@ import appStore from "./utils/appStore";
 import { Feed } from "./components/feed";
 import Connections from "./components/Connections";
 import Requests from "./components/Requests";
+import NotFound from "./components/NotFound";
 function App() {
   return (
     <>
@@ -21,6 +22,7 @@ function App() {
               <Route path="/profile" element={<Profile />} />
               <Route path="/connections" element={<Connections />} />
               <Route path="/requests" element={<Requests />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
         </BrowserRouter>
