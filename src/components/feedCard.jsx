@@ -2,6 +2,7 @@
 import axios from "axios";
 import { BASE_URL } from "../utils/constand";
 import { useState } from "react";
+import SafeImage from "./SafeImage";
 
 const FeedCard = ({ feeds }) => {
   const [feedsList,setFeeds] = useState(feeds);
@@ -35,7 +36,7 @@ const FeedCard = ({ feeds }) => {
           className="card card-side bg-base-300 shadow-sm m-8"
         >
           <figure>
-            <img
+            <SafeImage
               src={feed.profileImage}
               alt="user image"
               style={{ width: "100px", height: "100px" }}

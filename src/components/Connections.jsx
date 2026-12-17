@@ -2,9 +2,11 @@
 import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { BASE_URL } from "../utils/constand";
+import SafeImage from "./SafeImage";
 
 const Connections = () => {
   const [connections, setConnections] = useState([]);
+  const [loaded, setLoaded] = useState(false);
 
   const fetchConnections = async () => {
     try {
@@ -16,6 +18,8 @@ const Connections = () => {
       setConnections(res.data.data);
     } catch (error) {
       console.log(error.message);
+    } finally {
+      setLoaded(true); // so the empty state doesn't flash while loading
     }
   };
 
@@ -31,13 +35,20 @@ const Connections = () => {
           Connections you have
         </li>
 
-        {connections.length===0 && (<p className="m-4">no connections</p>)}
+        {loaded && connections.length === 0 && (
+          <li className="p-6 text-center">
+            <p className="font-semibold">No connections yet</p>
+            <p className="text-xs opacity-60">
+              Accepted requests will show up here.
+            </p>
+          </li>
+        )}
 
         {connections.map((connection) => (
           <li className="list-row" key={connection._id}>
 
             <div>
-              <img
+              <SafeImage
                 className="size-10 rounded-box"
                 alt="Profile"
                 src={connection.fromUser.profileImage}

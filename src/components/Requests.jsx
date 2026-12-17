@@ -5,6 +5,7 @@ import Connections from "./Connections";
 
 const Requests = () => {
   const [requests,setRequests]= useState([]);
+  const [loaded, setLoaded] = useState(false);
 
 
   const requestReview = async (status,_id) => {
@@ -24,6 +25,8 @@ const Requests = () => {
       setRequests(res.data.data);
     } catch (error) {
       console.log(error.message);
+    } finally {
+      setLoaded(true); // so the empty state doesn't flash while loading
     }
   };
 
@@ -36,6 +39,15 @@ const Requests = () => {
         <li className="p-4 pb-2 text-xs opacity-60 tracking-wide">
           Requests you have
         </li>
+
+        {loaded && requests.length === 0 && (
+          <li className="p-6 text-center">
+            <p className="font-semibold">No pending requests</p>
+            <p className="text-xs opacity-60">
+              When someone shows interest in you, it will appear here.
+            </p>
+          </li>
+        )}
 
         {requests.map((requests=> (<li key={requests._id} className="list-row">
           <div>

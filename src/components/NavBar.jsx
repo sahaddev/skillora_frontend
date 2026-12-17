@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router";
 import { BASE_URL } from "../utils/constand";
 import { removeUser } from "../utils/userSlice";
 import { removeFeed } from "../utils/feedSlice";
+import SafeImage from "./SafeImage";
 
 const NavBar = () => {
   const user = useSelector((store) => store.user);
@@ -38,7 +39,7 @@ const NavBar = () => {
               className="btn btn-ghost btn-circle avatar"
             >
               <div className="w-10 rounded-full">
-                <img alt="user photo" src={user.profileImage} />
+                <SafeImage alt="user photo" src={user.profileImage} />
               </div>
             </div>
             <ul
@@ -48,7 +49,7 @@ const NavBar = () => {
               <li>
                 <Link to="/profile" className="justify-between">
                   Profile
-                  <span className="badge">New</span>
+                  
                 </Link>
               </li>
               <li>
