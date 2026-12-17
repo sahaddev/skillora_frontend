@@ -20,6 +20,13 @@ const FeedCard = ({ feeds }) => {
     }
   };
 
+  if (feedsList.length === 0)
+    return (
+      <p className="text-center mt-10 text-lg">
+        No new profiles right now. Check back later!
+      </p>
+    );
+
   return (
     <div>
       {(feedsList || []).map((feed) => (

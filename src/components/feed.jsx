@@ -22,6 +22,13 @@ export const Feed = () => {
    onEffect(()=>{
     getFeeds();
    },[]);
-  return feeds && feeds.length > 0 && <FeedCard feeds={feeds} />;
+  if (!feeds) return null; // still loading
+  if (feeds.length === 0)
+    return (
+      <p className="text-center mt-10 text-lg">
+        No new profiles right now. Check back later!
+      </p>
+    );
+  return <FeedCard feeds={feeds} />;
   
 };
