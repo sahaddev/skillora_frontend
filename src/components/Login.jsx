@@ -6,6 +6,7 @@ import { removeFeed } from "../utils/feedSlice";
 import { Link, useNavigate } from "react-router";
 import { BASE_URL } from "../utils/constand";
 import { Eye, EyeOff } from "lucide-react";
+import { getErrorMessage } from "../utils/apiError";
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(false);
@@ -51,7 +52,7 @@ const Login = () => {
 
       setIsLogin(true);
     } catch (error) {
-      setError(error?.response?.data?.message || "Something went wrong");
+      setError(getErrorMessage(error));
     }
   }
 
@@ -73,8 +74,7 @@ const Login = () => {
       localStorage.setItem("isLoggedIn", "true");
       navigate("/");
     } catch (error) {
-      setError(error?.response?.data?.message || "Something went wrong");
-      console.log(error?.response?.data || error.message);
+      setError(getErrorMessage(error));
     }
   }
 

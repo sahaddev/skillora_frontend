@@ -52,6 +52,11 @@ const Dashbord = () => {
       <h1 className="text-2xl font-bold">
         Welcome back{user?.firstName ? `, ${user.firstName}` : ""}
       </h1>
+      {Object.values(counts).includes("error") && (
+        <p className="text-error text-sm mt-4">
+          Some numbers couldn't be loaded and show "–". Refresh to try again.
+        </p>
+      )}
       <div className="stats stats-vertical sm:stats-horizontal shadow mt-6 w-full bg-base-300">
         {cards.map((card) => (
           <Link

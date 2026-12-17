@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { BASE_URL } from "../utils/constand";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
+import { getErrorMessage } from "../utils/apiError";
 
 const EditForm = ({user}) => {
   const [firstName, setFirstName] = useState(user.firstName ?? "");
@@ -65,8 +66,7 @@ const EditForm = ({user}) => {
        dispatch(addUser(res.data.data));
        setSuccess(true);
     } catch (error) {
-        console.log(error.message);
-        setSaveError(error?.response?.data?.message || "Could not update profile");
+        setSaveError(getErrorMessage(error, "Could not update profile"));
     }
   }
   return (

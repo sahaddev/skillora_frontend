@@ -3,10 +3,14 @@ import axios from "axios";
 import { BASE_URL } from "../utils/constand";
 import { useState } from "react";
 import SafeImage from "./SafeImage";
+import { getErrorMessage } from "../utils/apiError";
+import ErrorAlert from "./ErrorAlert";
 
 const FeedCard = ({ feeds }) => {
   const [feedsList,setFeeds] = useState(feeds);
+  const [error, setError] = useState("");
   const requestSend = async (status, _id) => {
+    setError("");
     try {
       const res = await axios.post(
         BASE_URL + "/request/send/" + status + "/" + _id,
@@ -17,7 +21,7 @@ const FeedCard = ({ feeds }) => {
       const newlist = feedsList.filter((feed)=> feed._id !== _id);
       setFeeds(newlist);
     } catch (error) {
-      console.log(error.message);
+      setError(getErrorMessage(error, "Could not send the request"));
     }
   };
 
@@ -30,6 +34,7 @@ const FeedCard = ({ feeds }) => {
 
   return (
     <div>
+      {error && <ErrorAlert message={error} />}
       {(feedsList || []).map((feed) => (
         <div
           key={feed._id}

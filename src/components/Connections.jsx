@@ -3,12 +3,16 @@ import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { BASE_URL } from "../utils/constand";
 import SafeImage from "./SafeImage";
+import { getErrorMessage } from "../utils/apiError";
+import ErrorAlert from "./ErrorAlert";
 
 const Connections = () => {
   const [connections, setConnections] = useState([]);
   const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState("");
 
   const fetchConnections = async () => {
+    setError("");
     try {
       const res = await axios.get(
         BASE_URL + "/user/connections",
@@ -17,7 +21,7 @@ const Connections = () => {
 
       setConnections(res.data.data);
     } catch (error) {
-      console.log(error.message);
+      setError(getErrorMessage(error, "Couldn't load your connections"));
     } finally {
       setLoaded(true); // so the empty state doesn't flash while loading
     }
@@ -35,7 +39,9 @@ const Connections = () => {
           Connections you have
         </li>
 
-        {loaded && connections.length === 0 && (
+        {error && <ErrorAlert message={error} onRetry={fetchConnections} />}
+
+        {loaded && !error && connections.length === 0 && (
           <li className="p-6 text-center">
             <p className="font-semibold">No connections yet</p>
             <p className="text-xs opacity-60">

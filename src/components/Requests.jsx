@@ -1,30 +1,34 @@
 import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { BASE_URL } from "../utils/constand";
-import Connections from "./Connections";
+import { getErrorMessage } from "../utils/apiError";
+import ErrorAlert from "./ErrorAlert";
 
 const Requests = () => {
   const [requests,setRequests]= useState([]);
   const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState("");
 
 
   const requestReview = async (status,_id) => {
+    setError("");
     try {
-      const res = axios.post(BASE_URL+'/request/review/'+status+'/'+_id,{},{withCredentials:true})
+      await axios.post(BASE_URL+'/request/review/'+status+'/'+_id,{},{withCredentials:true})
         setRequests((prevRequests) =>
       prevRequests.filter((request) => request._id !== _id)
     );
     } catch (error) {
-      console.log(error.message);
+      setError(getErrorMessage(error, "Could not update the request"));
     }
   }
 
   const fetchRequest = async ()=>{
+    setError("");
     try {
       const res = await axios.get(BASE_URL + '/user/request/recevied',{withCredentials: true});
       setRequests(res.data.data);
     } catch (error) {
-      console.log(error.message);
+      setError(getErrorMessage(error, "Couldn't load your requests"));
     } finally {
       setLoaded(true); // so the empty state doesn't flash while loading
     }
@@ -40,7 +44,9 @@ const Requests = () => {
           Requests you have
         </li>
 
-        {loaded && requests.length === 0 && (
+        {error && <ErrorAlert message={error} onRetry={fetchRequest} />}
+
+        {loaded && !error && requests.length === 0 && (
           <li className="p-6 text-center">
             <p className="font-semibold">No pending requests</p>
             <p className="text-xs opacity-60">

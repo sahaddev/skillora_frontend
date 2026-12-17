@@ -1,17 +1,21 @@
 import axios from "axios";
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router";
 import { BASE_URL } from "../utils/constand";
 import { removeUser } from "../utils/userSlice";
 import { removeFeed } from "../utils/feedSlice";
 import SafeImage from "./SafeImage";
+import { getErrorMessage } from "../utils/apiError";
+import ErrorAlert from "./ErrorAlert";
 
 const NavBar = () => {
   const user = useSelector((store) => store.user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const [logoutError, setLogoutError] = useState("");
   const handleLogOut = async () => {
+    setLogoutError("");
     try {
       await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
       dispatch(removeUser());
@@ -20,10 +24,11 @@ const NavBar = () => {
      return navigate("/login");
 
     } catch (error) {
-      console.log(error.message);
+      setLogoutError(getErrorMessage(error, "Could not log out"));
     }
   };
   return (
+    <>
     <div className="navbar bg-base-100 shadow-sm">
       <div className="flex-1">
         <Link to="/" className="btn btn-ghost text-xl">
@@ -69,6 +74,8 @@ const NavBar = () => {
         </div>
       )}
     </div>
+    {logoutError && <ErrorAlert message={logoutError} />}
+    </>
   );
 };
 
