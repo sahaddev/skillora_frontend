@@ -1,6 +1,6 @@
 import NavBar from './NavBar'
 import Footer from './Footer'
-import { Outlet , useNavigate} from 'react-router'
+import { Outlet, useLocation, useNavigate } from 'react-router'
 import axios from 'axios'
 import { BASE_URL } from '../utils/constand'
 import { useDispatch, useSelector } from 'react-redux'
@@ -11,26 +11,29 @@ const Body = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const user = useSelector((state)=> state.user);
- async function getUser (){
-  if(user) return;
-  try {
-    const res = await axios.get(BASE_URL + "/profile/view", { withCredentials: true });
-     dispatch(addUser(res.data));
-  } catch (error) {
-    if(error.response.status == 401){
-      navigate('/login');
-    }
-    console.log(error)
-  }
- }
+  const { pathname } = useLocation();
+  const isLoginPage = pathname === '/login';
 
- onEffect(() => {
-  getUser();
- }, [])
+  async function getUser() {
+    try {
+      // the browser sends the cookie, the server decides if it is valid
+      const res = await axios.get(BASE_URL + "/profile/view", { withCredentials: true });
+      dispatch(addUser(res.data.data));
+    } catch (error) {
+      console.log(error.message);
+      navigate('/login', { replace: true });
+    }
+  }
+
+  onEffect(() => {
+    if (!user && !isLoginPage) getUser();
+  }, [user, pathname]);
+
   return (
     <div>
       <NavBar></NavBar>
-      <Outlet></Outlet>
+      {/* don't show a protected page until we know who the user is */}
+      {(user || isLoginPage) && <Outlet />}
       {/* <Footer></Footer> */}
     </div>
 

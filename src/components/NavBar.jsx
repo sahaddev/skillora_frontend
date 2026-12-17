@@ -11,7 +11,7 @@ const NavBar = () => {
   const dispatch = useDispatch();
   const handleLogOut = async () => {
     try {
-      await axios.post(BASE_URL + "/logout");
+      await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
       dispatch(removeUser());
      return navigate("/login");
 
