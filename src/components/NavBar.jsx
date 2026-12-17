@@ -13,6 +13,7 @@ const NavBar = () => {
     try {
       await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
       dispatch(removeUser());
+      localStorage.removeItem("isLoggedIn");
      return navigate("/login");
 
     } catch (error) {

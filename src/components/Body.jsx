@@ -21,19 +21,31 @@ const Body = () => {
       dispatch(addUser(res.data.data));
     } catch (error) {
       console.log(error.message);
+      localStorage.removeItem('isLoggedIn'); // cookie is invalid/expired
       navigate('/login', { replace: true });
     }
   }
 
   onEffect(() => {
-    if (!user && !isLoginPage) getUser();
+    const loggedIn = localStorage.getItem('isLoggedIn');
+    if (!loggedIn) {
+      // never logged in: only /login is reachable
+      if (!isLoginPage) navigate('/login', { replace: true });
+      return;
+    }
+    // logged in: keep them off /login
+    if (isLoginPage) {
+      navigate('/', { replace: true });
+      return;
+    }
+    if (!user) getUser(); // page refresh: restore user from the cookie
   }, [user, pathname]);
 
   return (
     <div>
       <NavBar></NavBar>
       {/* don't show a protected page until we know who the user is */}
-      {(user || isLoginPage) && <Outlet />}
+      {(user || (isLoginPage && !localStorage.getItem('isLoggedIn'))) && <Outlet />}
       {/* <Footer></Footer> */}
     </div>
 

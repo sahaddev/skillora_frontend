@@ -68,6 +68,7 @@ const Login = () => {
       );
 
       dispatch(addUser(res.data));
+      localStorage.setItem("isLoggedIn", "true");
       navigate("/");
     } catch (error) {
       setError(error?.response?.data?.message || "Something went wrong");
