@@ -19,6 +19,14 @@ const EditForm = ({user}) => {
   }, [profileImage]);
 
   const [saveError, setSaveError] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  // hide the success message after a few seconds
+  useEffect(() => {
+    if (!success) return;
+    const timer = setTimeout(() => setSuccess(false), 3000);
+    return () => clearTimeout(timer);
+  }, [success]);
 
   function isValidUrl(value) {
     try {
@@ -45,6 +53,7 @@ const EditForm = ({user}) => {
 
   const userUpdate = async ()=>{
     setSaveError("");
+    setSuccess(false);
     if (hasErrors) return;
     try {
        const res = await axios.patch(BASE_URL+'/profile/edit',{
@@ -54,7 +63,7 @@ const EditForm = ({user}) => {
         profileImage
        },{withCredentials:true}); 
        dispatch(addUser(res.data.data));
-       console.log('userUpdate successfully');
+       setSuccess(true);
     } catch (error) {
         console.log(error.message);
         setSaveError(error?.response?.data?.message || "Could not update profile");
@@ -130,6 +139,7 @@ const EditForm = ({user}) => {
           placeholder="Type here"
         />
       </fieldset> */}
+      {success && <p className="text-success text-sm">Profile updated successfully</p>}
       {saveError && <p className="text-error text-sm">{saveError}</p>}
       <button onClick={userUpdate} disabled={hasErrors} className="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl">
         Update Profile
