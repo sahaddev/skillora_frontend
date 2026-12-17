@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
+import { removeFeed } from "../utils/feedSlice";
 import { Link, useNavigate } from "react-router";
 import { BASE_URL } from "../utils/constand";
 import { Eye, EyeOff } from "lucide-react";
@@ -67,6 +68,7 @@ const Login = () => {
         { withCredentials: true },
       );
 
+      dispatch(removeFeed()); // drop any previous user's cached feed
       dispatch(addUser(res.data));
       localStorage.setItem("isLoggedIn", "true");
       navigate("/");
